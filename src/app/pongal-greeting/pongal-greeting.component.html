@@ -1,0 +1,44 @@
+<div class="pongal-page">
+
+  <!-- 🎉 Confetti -->
+  <div class="confetti">
+    <span *ngFor="let c of confetti; let i = index"
+          [style.left.%]="i * 2.5">
+    </span>
+  </div>
+
+  <!-- ☁️ Floating Clouds -->
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+<div class="cloud cloud3">☁️</div>
+
+  <!-- ☀️ Sun -->
+  <div class="sun">☀️</div>
+
+  <!-- 🌾 Left Sugarcane -->
+  <img src="sugarcane.png" class="sugarcane left" alt="Sugarcane" />
+
+  <!-- 🌸 Center Content -->
+  <div class="center">
+    <h1>Happy Pongal!</h1>
+    <h2>🌾 பொங்கல் நல் வாழ்த்துக்கள் 🌾</h2>
+
+    <div class="pot-container">
+      <img src="pongal-pot.png" class="pot" alt="Pongal Pot" />
+
+      <!-- ♨️ Steam -->
+      <span class="steam s1"></span>
+      <span class="steam s2"></span>
+      <span class="steam s3"></span>
+    </div>
+
+   <p class="pongal-message">
+  May this Thai Pongal bring happiness, prosperity, and peace!🌿
+</p>
+  
+  </div>
+
+  <!-- 🌾 Right Sugarcane -->
+  <img src="sugarcane.png" class="sugarcane right" alt="Sugarcane" />
+
+</div>

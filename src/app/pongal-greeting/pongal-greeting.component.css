@@ -1,0 +1,260 @@
+/* Full page */
+.pongal-page {
+  height: 100vh;
+  width: 100vw;
+  padding-bottom: 80px;
+  background: linear-gradient(to bottom, #fff8e1, #ffe082);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+.sun {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 80px;
+
+  animation: sunRotate 12s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 193, 7, 0.8));
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ☀️ Rotation */
+@keyframes sunRotate {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+
+.center h1,
+.center h2 {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Sugarcane */
+.sugarcane {
+  font-size: 32px;
+  line-height: 1.2;
+  padding: 20px;
+}
+
+.sugarcane.left {
+  transform: rotate(-5deg);
+  opacity: 0.9;
+}
+
+.sugarcane.right {
+  transform: rotate(5deg);
+  opacity: 0.9;
+}
+
+/* Center content */
+.center {
+  text-align: center;
+  flex: 1;
+}
+
+.center h1 {
+  font-size: 42px;
+  color: #e65100;
+  margin-bottom: 5px;
+}
+
+.center h2 {
+  font-size: 28px;
+  color: #2e7d32;
+  margin-bottom: 20px;
+}
+
+/* Pongal pot */
+.pot {
+  width: 260px;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.25));
+  animation: potPop 1.5s ease-out;
+}
+
+@keyframes potPop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* Boiling milk */
+.milk {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  animation: boil 1.3s infinite;
+}
+
+.center p {
+  font-size: 18px;
+  color: #4e342e;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* Animations */
+@keyframes boil {
+  0% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -8px); }
+  100% { transform: translate(-50%, 0); }
+}
+
+@keyframes rotate {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Mobile support */
+@media (max-width: 768px) {
+  .sugarcane {
+    display: none;
+  }
+
+  .pot {
+    font-size: 90px;
+  }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.confetti span {
+  position: absolute;
+  top: -10%;
+  width: 10px;
+  height: 18px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+}
+
+.confetti span:nth-child(4n) { background: #ff5722; }
+.confetti span:nth-child(4n+1) { background: #4caf50; }
+.confetti span:nth-child(4n+2) { background: #ffeb3b; }
+.confetti span:nth-child(4n+3) { background: #03a9f4; }
+
+.confetti span:nth-child(odd) {
+  animation-duration: 6s;
+}
+.confetti span:nth-child(even) {
+  animation-duration: 8s;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+.pongal-message {
+  font-size: 1.2rem;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* 🔥 keyframes MUST be outside */
+@keyframes breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* 🌿 Float + fade + soft glow */
+@keyframes messageFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    text-shadow: none;
+  }
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pot, .sugarcane {
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+}
+
+h1, h2 {
+  background: none;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  top: 80px;
+  font-size: 60px;
+  opacity: 0.7;
+  color: white;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  animation: cloudFloat linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Individual cloud positions & speeds */
+.cloud1 {
+  left: -10%;
+  animation-duration: 60s;
+  font-size: 70px;
+}
+
+.cloud2 {
+  top: 140px;
+  left: -20%;
+  animation-duration: 90s;
+  font-size: 55px;
+}
+
+.cloud3 {
+  top: 200px;
+  left: -30%;
+  animation-duration: 75s;
+  font-size: 65px;
+}
+
+/* ☁️ Float animation */
+@keyframes cloudFloat {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
